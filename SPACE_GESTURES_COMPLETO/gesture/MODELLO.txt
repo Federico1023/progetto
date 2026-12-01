@@ -1,0 +1,13 @@
+MODELLO MEDIAPIPE
+=================
+
+Il ponte usa MediaPipe Hand Landmarker Tasks e richiede il file:
+hand_landmarker.task
+
+Per motivi di dimensione/licenza il file binario del modello non è incluso
+nell'archivio. Scaricare il modello Hand Landmarker ufficiale dalla guida
+MediaPipe Tasks (sezione Models / Hand Landmarker), quindi rinominarlo
+esattamente "hand_landmarker.task" e copiarlo in questa cartella.
+
+Il gioco da tastiera funziona anche senza Python, webcam o modello.
+Il riconoscimento gestuale non può essere avviato finché il modello non è presente.

@@ -1,0 +1,74 @@
+SPACE GESTURES — PACCHETTO PROGETTO
+====================================
+
+Questa cartella contiene il progetto sorgente Godot e il ponte webcam Python.
+
+IMPORTANTE
+- È una versione sorgente pronta da importare in Godot, non un .exe già esportato.
+- Non è stato possibile testare l'esecuzione sul PC fisico del laboratorio.
+- Per creare un .exe Windows servono Godot 4 e i template di esportazione installati.
+- La webcam richiede il modello MediaPipe hand_landmarker.task, non incluso.
+- Il gioco è già utilizzabile in modalità tastiera senza webcam.
+
+INSTALLAZIONE GIOCO
+1. Scarica Godot 4 stabile per Windows (versione standard).
+2. Estrai questo ZIP in una cartella, ad esempio Documenti\SpaceGestures.
+3. Avvia Godot > Importa > scegli il file project.godot.
+4. Apri il progetto e premi F6/F5.
+5. Se Windows chiede conferma per la rete, il gioco usa solo UDP locale 127.0.0.1:4242.
+
+COMANDI
+- INVIO: inizia / conferma / riprendi
+- A/D o FRECCE: movimento
+- SPAZIO: fuoco
+- ESC: pausa / torna indietro
+- H: istruzioni (menu)
+- C: classifica (menu)
+- O: impostazioni (menu)
+- 1/2/3: qualità bassa/media/alta (impostazioni)
+- G: abilita/disabilita controllo webcam (impostazioni)
+- F3: diagnostica durante la partita
+
+AVVIO WEBCAM (OPZIONALE)
+1. Installa Python 3.11 a 64 bit.
+2. Apri il prompt nella cartella gesture.
+3. Esegui:
+   py -3.11 -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+4. Segui gesture\MODELLO.txt per aggiungere hand_landmarker.task.
+5. Esegui python gesture_bridge.py.
+6. Nel gioco apri Impostazioni (O), premi G e torna al menu.
+7. Il gioco legge solo x normalizzata e pinch via UDP localhost.
+
+PRIVACY
+- Nessuna immagine viene inviata a Godot.
+- La webcam è elaborata sul PC.
+- Il ponte invia solo found, x e pinch a 127.0.0.1.
+- Non salva foto, video o identificativi biometrici.
+- I punteggi sono salvati localmente in user://scores.json.
+
+STATO FUNZIONALE
+Incluso nel sorgente:
+- Gioco arcade 2D con renderer Compatibility.
+- Astronave, tre classi nemiche e nemico elite.
+- Sparo, proiettili nemici, collisioni, tre vite.
+- Timer 90 secondi, punteggio, combo e classifica locale top 10.
+- Particelle leggere e sfondo procedurale.
+- Controlli da tastiera, menu, impostazioni qualità e diagnostica FPS.
+- Ponte UDP e script MediaPipe per singola mano e pinch.
+
+Da completare/verificare sul PC:
+- Installazione Godot e test reale su Intel integrata.
+- Scaricamento modello MediaPipe e prova webcam.
+- Taratura della sensibilità e verifica latenza.
+- Audio/musica: non sono inclusi file audio.
+- Nickname modificabile da interfaccia: non ancora implementato.
+- Export Windows e pacchetto standalone: da fare con i template Godot.
+- Test di 30-60 FPS sul portatile specifico.
+
+RISOLUZIONE PROBLEMI
+- Se il gioco non parte: controllare che sia Godot 4.x, non Godot 3.
+- Se la webcam non parte: avviare prima il bridge e controllare il modello.
+- Se non rileva la mano: illuminazione frontale e mano interamente nell'inquadratura.
+- Se il gioco va lento: selezionare qualità BASSA nelle impostazioni.
